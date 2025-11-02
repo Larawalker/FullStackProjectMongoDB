@@ -1,0 +1,11 @@
+# Reset the scripts cleanly (npm edits JSON safely)
+npm pkg set scripts.start="node server.js"
+npm pkg set scripts.dev="nodemon server.js"
+
+# (optional) if nodemon isn't installed locally
+npm i -D nodemon
+
+# run with auto-reload
+npm run dev
+# or normal start
+npm start
