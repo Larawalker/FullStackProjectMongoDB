@@ -1,0 +1,26 @@
+<h1>Travel Packages</h1>
+<form method="get" action="/travel">
+  <select name="cat" onchange="this.form.submit()">
+    {{#each categories}}
+      <option value="{{this}}" {{#if (eq ../activeCategory this)}}selected{{/if}}>{{this}}</option>
+    {{/each}}
+  </select>
+</form>
+
+<table border="1" cellspacing="0" cellpadding="6">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Length</th><th>Start</th><th>Resort</th><th>Price</th></tr>
+  </thead>
+  <tbody>
+    {{#each trips}}
+      <tr>
+        <td>{{id}}</td>
+        <td>{{name}}</td>
+        <td>{{length}}</td>
+        <td>{{formatDate start}}</td>
+        <td>{{resort}}</td>
+        <td>{{formatCurrency perPerson}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

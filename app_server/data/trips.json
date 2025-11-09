@@ -1,0 +1,20 @@
+[
+  {
+    "id": "B0101",
+    "name": "Cancun",
+    "length": "4 nights / 5 days",
+    "start": "2025-02-14",
+    "resort": "Emerald Bay",
+    "perPerson": 799,
+    "category": "Beaches"
+  },
+  {
+    "id": "M0301",
+    "name": "Aspen",
+    "length": "3 nights / 4 days",
+    "start": "2026-01-10",
+    "resort": "Summit Lodge",
+    "perPerson": 1399,
+    "category": "Mountains"
+  }
+]
