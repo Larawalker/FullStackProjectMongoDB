@@ -1,0 +1,23 @@
+{{!-- uses layouts/layout.hbs by default --}}
+<h2>{{title}}</h2>
+
+<section class="trip-list">
+  {{#if trips}}
+    {{#each trips}}
+      <article class="trip">
+        <h3>{{name}}</h3>
+        <p><strong>Trip code:</strong> {{code}}</p>
+        <p><strong>Length:</strong> {{length}}</p>
+        <p><strong>Start date:</strong> {{start}}</p>
+        <p><strong>Resort:</strong> {{resort}}</p>
+        <p><strong>Price per person:</strong> ${{perPerson}}</p>
+        <p>{{description}}</p>
+
+        <a href="/travel/{{code}}">View details</a>
+      </article>
+    {{/each}}
+  {{else}}
+    <p>No trips are currently available. Please check back later.</p>
+  {{/if}}
+</section>
+
