@@ -1,20 +1,19 @@
 const express = require('express');
 const router = express.Router();
-const ctrlTravel = require('../controllers/travel');
+
+const travelCtrl = require('../controllers/travel');
 
 // Home page
-router.get('/', ctrlTravel.index);
+router.get('/', travelCtrl.index);
 
-// About
-router.get('/about', ctrlTravel.about);
+// About page
+router.get('/about', travelCtrl.about);
 
-// Contact
-router.get('/contact', ctrlTravel.contact);
+// Contact page
+router.get('/contact', travelCtrl.contact);
 
-// Trips list
-router.get('/travel', ctrlTravel.travelList);
-
-// Optional: Trip detail route
-router.get('/travel/:tripCode', ctrlTravel.travelDetail);
+// Trips list page (HBS)
+router.get('/travel', travelCtrl.travelList);
 
 module.exports = router;
+
