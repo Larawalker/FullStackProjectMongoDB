@@ -4,10 +4,10 @@ const morgan = require('morgan');
 const { engine } = require('express-handlebars');
 const hbs = require('hbs');
 
-// Initialize app
+// Initialize app FIRST
 const app = express();
 
-// Connect to MongoDB
+// Connect to MongoDB + load models
 require('./app_api/models/db');
 
 // Handlebars setup
@@ -22,10 +22,8 @@ app.engine('hbs', engine({
   }
 }));
 
-
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'app_server', 'views'));
-
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
 
 // Middleware
@@ -34,15 +32,15 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(morgan('dev'));
 
-// API Routes
-const apiRouter = require('./app_api/routes');
+const apiRouter = require('./app_api/routes/index.js');
 app.use('/api', apiRouter);
+
 
 // Server-side rendered routes
 const indexRouter = require('./app_server/routes/index');
 app.use('/', indexRouter);
 
-// 404 page
+// 404 handler
 app.use((req, res) => {
   res.status(404).render('404', { title: 'Not Found' });
 });
@@ -54,6 +52,7 @@ app.listen(PORT, () => {
 });
 
 module.exports = app;
+
 
 
 
