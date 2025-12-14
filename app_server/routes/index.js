@@ -17,3 +17,13 @@ router.get('/travel', travelCtrl.travelList);
 
 module.exports = router;
 
+router
+  .route('/trips')
+  .get(ctrlTrips.tripsList)
+  .post(ctrlTrips.tripsCreate);
+
+router
+  .route('/trips/:tripCode')
+  .get(ctrlTrips.tripsFindByCode)
+  .put(ctrlTrips.tripsUpdate)
+  .delete(ctrlTrips.tripsDelete);

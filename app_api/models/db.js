@@ -10,5 +10,6 @@ mongoose.connect(dbURI)
 
 require('./trips');    // <<--- THIS IS REQUIRED
 
+require('./user');
 
 
